@@ -24,6 +24,42 @@ or by creating the object fresh inside a `gen~` and inspecting its
 behavior. Do not assume an MSP object exists in gen~ — many do not
 (`buffer~`, `groove~`, `cycle~`-with-buffer-input, etc., are MSP-only).
 
+## Run the Math Before Presenting It — Binding Rule
+
+gen code is plain math, and math can be run outside Max. So before
+presenting any gen~, gen, jit.gen or jit.gl.pix code, run its math
+across the whole range of its inputs and check the result. Write it as
+a short JavaScript or Python function, sample it at about 100 points
+(enough to see the shape; go finer only around a spot that looks wrong,
+such as the first and last few samples), and try every
+`Param` at its ends, its middle and a few points between. Then check
+for the faults the reader would hear or see: a jump between one sample
+and the next, a value that should start or end at zero but doesn't, an
+extra peak or dip, a value outside the expected range, a divide by
+zero. Report what was checked next to the code.
+
+This is not the same as testing in Max. It cannot catch a wrong operator
+name or a wiring mistake. But it catches the faults that come from the
+math itself, and those are the ones a reading of the code misses.
+
+For instance: a grain envelope crossfaded a decay shape with a Hann bell.
+At `shape` 0.3 it jumped up at the start, dipped, then rose to a second
+hump. A first fix rounded the jump off but kept the dip and the second
+hump. Sampling the function at `shape` 0.3 would have shown both
+problems before John saw either. (John, 2026-10-11.) The recognition
+signal: about to present gen code having only read it.
+
+## Give Every `Param` Its Range in the Declaration
+
+Declare a `Param`'s range where it is declared:
+`Param shape(0.5, min=0, max=1);`. The value then stays in range inside
+the gen code, and an `attrui` wired to the `gen~` stops at the same
+limits, so the control cannot show a value the code is not using.
+Cycling '74's own gen code uses the same form, for instance
+`Param bandwidth(0.5, max=1, min=0)`. The `attrui` behaviour was
+confirmed in Max by John, 2026-10-11. In a gen patcher the same range
+goes on the box: `param shape @min 0 @max 1`.
+
 ## The gen~ Programming Model
 
 Inside a `gen~` patch, every object processes one sample at a time. Wires

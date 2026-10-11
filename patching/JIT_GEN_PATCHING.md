@@ -127,6 +127,11 @@ keep the structure.
   shaders without a separate `.gendsp` file. Good for prototypes; less
   good for anything more than ~5 lines.
 
+- **Run the math before presenting it**: the rule in `GEN_PATCHING.md`
+  applies here too. Sample the per-pixel function across `norm` and
+  every `param` outside Max, and check for seams, jumps and values out
+  of range before handing the code over.
+
 ## Cross-References
 
 - **gen~ / gen (audio + control rate)** — see `GEN_PATCHING.md`. The
