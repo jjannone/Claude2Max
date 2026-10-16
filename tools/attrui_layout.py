@@ -245,13 +245,16 @@ def _route(P, boxes, ids, joins=None):
         pl = l['patchline']
         if pl['source'][0] in ids:
             bydest[tuple(pl['destination'])].append(pl)
-    for (did, _inlet), pls in bydest.items():
+    for (did, inlet), pls in bydest.items():
         d = boxes.get(did)
         if not d or len(pls) < 2:
             continue
         dr = d['patching_rect']
         runY = dr[1] - CLEARANCE
-        inX = dr[0] + PORT_INSET
+        # the inlet the cords go into, not always the first: port i of n sits
+        # PORT_INSET + i * (width - 2 * PORT_INSET) / (n - 1) from the left edge
+        n_in = d.get('numinlets', 1)
+        inX = dr[0] + PORT_INSET + (inlet * (dr[2] - 2 * PORT_INSET) / (n_in - 1) if n_in > 1 else 0)
         for pl in pls:
             sid = pl['source'][0]
             outX = boxes[sid]['patching_rect'][0] + PORT_INSET

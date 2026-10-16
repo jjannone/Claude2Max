@@ -128,3 +128,37 @@ def test_a_long_one_line_message_gets_the_text_gap():
     out = {b["box"]["id"]: b["box"]["patching_rect"] for b in P["patcher"]["boxes"]}
     assert out["m2"][1] - (out["m1"][1] + 22) == 8, (out["m1"], out["m2"])
     assert out["s2"][1] - (out["s1"][1] + 22) == 1, (out["s1"], out["s2"])
+
+
+def run_into_inlet(column_x, inlet, dest_w=160, n_inlets=2):
+    """Two message boxes stacked at column_x, both into one inlet of a box at
+    x 20, dest_w wide. Returns the midpoints of the first message's cord."""
+    boxes = [box("m1", "message", column_x, 20, text="a"), box("m2", "message", column_x, 43, text="b"),
+             {"box": {"id": "dest", "maxclass": "newobj", "text": "butter.pcm~", "numinlets": n_inlets, "numoutlets": 1,
+                      "patching_rect": [20, 200, dest_w, 22]}}]
+    lines = [{"patchline": {"source": [s, 0], "destination": ["dest", inlet]}} for s in ("m1", "m2")]
+    P = {"patcher": {"boxes": boxes, "lines": lines}}
+    with tempfile.NamedTemporaryFile("w", suffix=".maxpat", delete=False) as f:
+        json.dump(P, f)
+    subprocess.run([sys.executable, str(TOOL), "--messages", f.name], check=True, capture_output=True)
+    out = json.load(open(f.name))["patcher"]["lines"]
+    return {l["patchline"]["source"][0]: l["patchline"].get("midpoints") for l in out}
+
+
+def test_a_column_into_a_right_inlet_runs_to_that_inlet():
+    # a 160 px box has its second port 9.5 px in from its right end: x 20 + 160 - 9.5 = 170.5,
+    # not over the first port at 29.5 (found 2026-10-16 on the butter.pcm~ help file)
+    m = run_into_inlet(320, 1)
+    assert m["m1"][2] == 170.5 and m["m2"][2] == 170.5, m
+    assert m["m1"][3] == m["m1"][1] == m["m2"][1], m
+
+
+def test_a_column_over_a_right_inlet_runs_straight():
+    m = run_into_inlet(161, 1)
+    assert m["m1"] == [] and m["m2"] == [], m
+
+
+def test_a_middle_inlet_is_found_by_its_spacing():
+    # three inlets on a 200 px box: ports at 9.5, 100, 190.5
+    m = run_into_inlet(320, 1, dest_w=200, n_inlets=3)
+    assert m["m1"][2] == 20 + 100, m
