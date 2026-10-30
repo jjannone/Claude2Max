@@ -430,3 +430,4 @@
 - 2026-10-30: MAX_PATCHING pitfall: a script that changes what a patch saves marks the patch dirty itself (Patcher.dirty() from JS, dirty to thispatcher from a patch); from butter.presetfit, whose preset read left Save with nothing to do.
 - 2026-10-30: John: with wind.dirty = true (plus message dirty and dirty()) the window reads dirty. p.dirty() alone had not done it. Pitfall updated.
 - 2026-10-30: MAX_PATCHING help-file rule 25: the first tab is the simplest page, every cord straight and seen on its own, stacked boxes staggered, no routed paths, sends or report block; the routers leave it alone. From John's placement edit of butter.presetfit.maxhelp.
+- 2026-10-30: CLAUDE.md naming rule: the three Butter prefixes are aliases of one another for every object, generated into the init file by Butter_tools/tools/build_objectmappings.py; the canonical name and the saved form are unchanged.
