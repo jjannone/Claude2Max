@@ -429,3 +429,4 @@
 - 2026-10-30: *One Step Implies the Next* gains its second example: the fit writes the file and hands it to the preset; a step is not done until the thing the user wanted has the result.
 - 2026-10-30: MAX_PATCHING pitfall: a script that changes what a patch saves marks the patch dirty itself (Patcher.dirty() from JS, dirty to thispatcher from a patch); from butter.presetfit, whose preset read left Save with nothing to do.
 - 2026-10-30: John: with wind.dirty = true (plus message dirty and dirty()) the window reads dirty. p.dirty() alone had not done it. Pitfall updated.
+- 2026-10-30: MAX_PATCHING help-file rule 25: the first tab is the simplest page, every cord straight and seen on its own, stacked boxes staggered, no routed paths, sends or report block; the routers leave it alone. From John's placement edit of butter.presetfit.maxhelp.
