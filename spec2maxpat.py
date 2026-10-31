@@ -1198,8 +1198,12 @@ class RefpageCache:
         # Built-in packages, then user packages (Data Knot, FluCoMa and cage
         # ship max.db.json in ~/Documents/Max 9/Packages on this machine).
         for pkg in self._package_dirs():
-            qlookups.append(pkg / "interfaces" / "obj-qlookup.json")
-            dbs.append(pkg / "interfaces" / "max.db.json")
+            # a package names its registry <pkg>-obj-qlookup.json (bach, FrameLib,
+            # Butter_tools) or plain obj-qlookup.json; read every one it ships
+            iface = pkg / "interfaces"
+            if iface.is_dir():
+                qlookups.extend(sorted(iface.glob("*obj-qlookup.json")))
+            dbs.append(iface / "max.db.json")
         if qlookups:
             for p in qlookups:
                 try:
