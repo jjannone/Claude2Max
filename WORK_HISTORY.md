@@ -431,3 +431,4 @@
 - 2026-10-30: John: with wind.dirty = true (plus message dirty and dirty()) the window reads dirty. p.dirty() alone had not done it. Pitfall updated.
 - 2026-10-30: MAX_PATCHING help-file rule 25: the first tab is the simplest page, every cord straight and seen on its own, stacked boxes staggered, no routed paths, sends or report block; the routers leave it alone. From John's placement edit of butter.presetfit.maxhelp.
 - 2026-10-30: CLAUDE.md naming rule: the three Butter prefixes are aliases of one another for every object, generated into the init file by Butter_tools/tools/build_objectmappings.py; the canonical name and the saved form are unchanged.
+- 2026-10-31: MAX_PATCHING pitfall: a click that opens another window uses pcontrol loadunique (one copy, the open one activated) through deferlow (after the click); from the Butter_tools overview, confirmed in Max by John.
