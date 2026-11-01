@@ -5,7 +5,7 @@ pages (read in `vezer_insights.md`, sources there) and asks which would make goo
 Butter_tools objects. Each idea was checked against what Butter_tools already
 has or plans: `Butter_tools/README.md`, `docs/B_WRAPPERS.md`,
 `docs/BUTTER_PAT.md` (including *Later: scenes and timelines*) and
-`docs/IDEAS.md`, whose ossia score section already holds `butter_score`, recall
+`docs/IDEAS.md`, whose ossia score section already holds `butter_timeline`, recall
 "as of" a cue, `@outN_repeat`, easing from the live value and recording a
 control as a curve. Nothing here repeats those; where an idea extends one, it
 says which. Names follow the package's rules: an object (a script) takes an
@@ -22,7 +22,7 @@ idea below that plays something in time is split the same way: a script decides
 ### 1. `butter_lanes` — typed keyframe lanes (the strongest idea)
 
 What Vezér is, at heart: a stack of lanes, each lane one destination, each lane
-a *kind* that fits the destination. `butter_score` (IDEAS 1) is about sections
+a *kind* that fits the destination. `butter_timeline` (IDEAS 1) is about sections
 and how they link; this is the thing inside a section, and it is useful on its
 own. Max's `function` is one untyped curve per box.
 
@@ -85,7 +85,7 @@ Vezér imports keyframes from JSON: a `keyframes` array whose items have `time`
 Butter_tools already has one shared text format (Butter Markdown). A second
 shared format, **Butter keyframes**, in `docs/BUTTER_KEYFRAMES.md`, would let
 `butter_lanes`, a record mode (IDEAS 11), `butter_nodes` presets and
-`butter_score` read and write the same JSON through `dict`. Adding an ease name
+`butter_timeline` read and write the same JSON through `dict`. Adding an ease name
 and a lane kind to Vezér's fields, and reading Vezér's own files, costs little.
 
 ## Additions to planned tools

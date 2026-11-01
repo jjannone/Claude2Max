@@ -13,7 +13,7 @@ takes an underscore, an abstraction a dot, a wrapper `b.`, anything for video
 
 ## New objects
 
-### 1. `butter_score` — an interactive timeline (the strongest idea)
+### 1. `butter_timeline` — an interactive timeline (the strongest idea)
 
 What ossia does that Max has no object for: a timeline whose sections can
 **wait** for an event before going on, **choose a branch** by a condition,
@@ -29,9 +29,9 @@ inlet). Max's nearest pieces are `qlist`, `timepoint` and `transport`, which run
 a fixed list.
 
 One design point to settle first: JavaScript runs on Max's low-priority thread,
-which is why `B_WRAPPERS.md` keeps timing objects real. So `butter_score`
+which is why `B_WRAPPERS.md` keeps timing objects real. So `butter_timeline`
 should decide *what* happens and let a real clock (`transport`, `metro` inside a
-`butter.score` abstraction) decide *when*, or accept millisecond-level drift
+`butter.timeline` abstraction) decide *when*, or accept millisecond-level drift
 and say so.
 
 ### 2. `butter.map` — a sensor input that calibrates itself
@@ -134,7 +134,7 @@ ossia records incoming messages as automation curves that can then be edited.
 Max's `mtr` records and plays, and its events can be changed by message
 (`addevent`, `deleteeventat`, per its refpage), but there is no view that shows
 a recording as a curve to redraw. A record mode on `butter_nodes`, or on a curve
-lane in `butter_score`, would close that.
+lane in `butter_timeline`, would close that.
 
 ## Not a good fit for Butter_tools
 

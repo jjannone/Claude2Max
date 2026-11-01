@@ -6,7 +6,7 @@ make good Butter_tools objects. Each idea was checked against what
 Butter_tools already has or plans (`Butter_tools/README.md`,
 `docs/B_WRAPPERS.md`, `docs/BUTTER_PAT.md`, `docs/BUTTER_MC_JIT.md`,
 `docs/BUTTER_INSPECTOR_PLAN.md`) and against the ideas already in
-`docs/IDEAS.md` (the ossia score list: `butter_score`, `butter.map`,
+`docs/IDEAS.md` (the ossia score list: `butter_timeline`, `butter.map`,
 `butter_zones`, `butter_query`, `butter.spread`, the wrapper and `butter.pat`
 additions). None repeats those. Names follow the package's rules: an object (a
 script) takes an underscore, an abstraction a dot, a wrapper `b.`, anything
@@ -64,7 +64,7 @@ a `jit.playlist`, `coll` entries or presets. Item actions are a small table
 (`action 4 first`, `action 7 stop`). The waiting itself is a real `metro` or
 the player's own end report.
 
-This is not `butter_score` from `IDEAS.md`: that is a timeline with waits and
+This is not `butter_timeline` from `IDEAS.md`: that is a timeline with waits and
 branches; this is a rule for picking the next item in a list.
 
 ### 3. `butter_macro` — one control that drives many, each over its own part

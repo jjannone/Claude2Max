@@ -89,3 +89,19 @@ overlap entries marked `skipped` upfront.
    textures, video, video_engine, graphics_engine).
 7. **MC_PATCHING.md fill** — start the 28-topic MC cluster (mc_wrapper,
    mc_channel_topology, mc_dynamic_routing, mc_polyphony).
+
+### 2026-10-13 — Video preparation notes (Opus)
+
+**Topics**: `jitter/video.json`, `jitter/video_engine.json`, asked for as notes on
+preparing video for playback.
+
+Written straight into `patching/JITTER_PATCHING.md` > *Preparing Video for
+Playback*, not via `userguide_insights.md`, because the notes combine the two
+topics with the `jit.movie` / `jit.movie~` / `jit.playlist` / `jit.polymovie` /
+`jit.world` refpages and help files, Max's `init/` files and the VIDDLL README.
+Outside sources (a C74 article, two C74 forum threads, hap.video, the MadMapper
+and Isadora scans) are labelled in place. Nothing was run in Max.
+
+Side finding: the forum entry on `jit.gl.polymovie` in
+`scans/c74-forum/forum_insights.md` misread its thread; marked `[CORRECTED
+2026-10-13]`.

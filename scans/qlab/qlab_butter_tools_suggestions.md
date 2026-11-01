@@ -6,7 +6,7 @@ Butter_tools objects. Each idea was checked against what Butter_tools already
 has or plans: `Butter_tools/README.md`, `docs/B_WRAPPERS.md`,
 `docs/BUTTER_PAT.md` (including its *Later: scenes and timelines* list),
 `docs/BUTTER_INSPECTOR_PLAN.md`, `docs/BUTTER_CARVE_PLAN.md` and the ossia
-score section of `docs/IDEAS.md` (`butter_score`, `butter.map`,
+score section of `docs/IDEAS.md` (`butter_timeline`, `butter.map`,
 `butter_zones`, `butter_query`, `butter.spread`, the `b.` extras, recall
 "as of" a cue, start and reset states, the control list with learn,
 `butter.alias`, ease from the current value, record a control as a curve).
@@ -40,7 +40,7 @@ so timing stays on the high-priority thread. A cue's "done" comes back in by
 message (from `sfplay~`, `jit.movie`'s `loopnotify`, or a timer), which is what
 auto-follow needs.
 
-How it differs from the plans: `butter_score` is a branching timeline;
+How it differs from the plans: `butter_timeline` is a branching timeline;
 `butter_scene` is preset slots with transitions; the GO/BACK key is a
 `butter.pat` job. `butter_cuelist` is the linear, operator-driven list that
 theatre students expect, and `butter_scene` recalls could be cues in it.
@@ -171,10 +171,10 @@ Max's `nodes` gives distance weights from circles (refpage). These options fit
 `butter_nodes` or the planned `butter_zones` and turn either into a spatial
 mixer that drives `matrix~`.
 
-### 11. `butter_score` (planned): record the timing by playing
+### 11. `butter_timeline` (planned): record the timing by playing
 
 QLab's **Record Cue Sequence** lets an operator run cues by hand and turns the
-timing into a group of timed starts. For `butter_score`, a record mode that
+timing into a group of timed starts. For `butter_timeline`, a record mode that
 captures when named sections were fired would build a first draft of the
 score. Different from IDEAS item 11, which records a control's values.
 

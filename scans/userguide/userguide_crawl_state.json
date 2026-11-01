@@ -309,17 +309,17 @@
   },
   "jitter/video.json": {
     "title": "Video",
-    "status": "pending",
+    "status": "extracted",
     "destination": "patching/JITTER_PATCHING.md",
-    "session": null,
-    "notes": ""
+    "session": "2026-10-13",
+    "notes": "Written straight into patching/JITTER_PATCHING.md > Preparing Video for Playback, with refpages, help files and init files."
   },
   "jitter/video_engine.json": {
     "title": "Video Engine",
-    "status": "pending",
+    "status": "extracted",
     "destination": "patching/JITTER_PATCHING.md",
-    "session": null,
-    "notes": ""
+    "session": "2026-10-13",
+    "notes": "Written straight into patching/JITTER_PATCHING.md > Preparing Video for Playback, with refpages, help files and init files."
   },
   "lua/jit_gl_lua_color_bindings.json": {
     "title": "jit.gl.lua Color Bindings",
