@@ -846,6 +846,36 @@ def test_script_object_declarations():
     assert "script-embed-not-kept" not in _rules(verify_spec(fed_msg))
 
 
+def test_script_ui_embed_and_package_exception(tmp_path):
+    # a v8ui or jsui with a filename and no embed warns, like a v8 does
+    for mc in ("v8ui", "jsui"):
+        bare = {"objects": {"u": {"type": mc, "attrs": {"filename": "x.js"}}}, "connections": []}
+        assert "script-not-embedded" in _rules(verify_spec(bare)), mc
+    # attrs.embed 1, or a synced textfile with embed 1, satisfies it
+    for attrs in ({"filename": "x.js", "embed": 1},
+                  {"filename": "x.js", "textfile": {"embed": 1, "text": "mgraphics.init();"}}):
+        spec = {"objects": {"u": {"type": "v8ui", "attrs": attrs}}, "connections": []}
+        assert "script-not-embedded" not in _rules(verify_spec(spec)), attrs
+    # a patch inside a package whose javascript/ folder holds the script is exempt
+    pkg = tmp_path / "Some_Package"
+    (pkg / "javascript").mkdir(parents=True)
+    (pkg / "help").mkdir()
+    (pkg / "package-info.json").write_text("{}")
+    (pkg / "javascript" / "x.js").write_text("// x")
+    io = {"inlets": 1, "outlets": 1, "outlettype": [""]}
+    ui = {"objects": {"u": {"type": "v8ui", "attrs": {"filename": "x.js"}}}, "connections": []}
+    obj = {"objects": {"v": {"type": "newobj", "text": "v8 x.js", **io}}, "connections": []}
+    for spec in (ui, obj):
+        assert "script-not-embedded" not in _rules(verify_spec(spec, base_dir=str(pkg / "help")))
+    # ...but not when the package does not hold that script, or there is no package
+    other = {"objects": {"u": {"type": "v8ui", "attrs": {"filename": "y.js"}}}, "connections": []}
+    assert "script-not-embedded" in _rules(verify_spec(other, base_dir=str(pkg / "help")))
+    loose = tmp_path / "loose"
+    loose.mkdir()
+    (loose / "x.js").write_text("// x")
+    assert "script-not-embedded" in _rules(verify_spec(ui, base_dir=str(loose)))
+
+
 # (o) attribute-group-incomplete ----------------------------------------------
 def test_attribute_group_incomplete():
     fires = {"objects": {"m": {"type": "newobj", "text": "jit.matrix 4 char 640 360 @usedstdim 1"},

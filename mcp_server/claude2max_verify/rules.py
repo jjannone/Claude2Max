@@ -26,6 +26,7 @@ states the rule, so a reader can go verify the rule itself.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 # ── severity levels ───────────────────────────────────────────────────────────
 ERROR = "error"
@@ -1219,6 +1220,12 @@ def rule_script_object_declarations(ctx: SpecContext) -> list:
     (3) A `v8`/`js` newobj that names a script but does not ask for `@embed 1`
         (and carries no `attrs.textfile` with embed 1) runs only while the .js
         sits next to the patch — a red box the moment the file does not travel.
+        A `jsui`/`v8ui` with a filename and neither `attrs.embed` nor such a
+        textfile is the same case.
+    (3) does not apply to a patch inside a Max package whose own `javascript/`
+    or `code/` folder holds the script: the patch and the script are installed
+    together, so a copy in each box would only go stale (CLAUDE.md > Embed the
+    Script in Every v8 Box, the package exception).
     Source: SPEC_REFERENCE.md > v8 / JavaScript Objects (jsui objects; "always
     override inlets, outlets, and outlettype"); CLAUDE.md > Embed the Script in
     Every v8 Box.
@@ -1240,6 +1247,18 @@ def rule_script_object_declarations(ctx: SpecContext) -> list:
                     f"unlinked and draws nothing. Set attrs: {{\"filename\": \"script.js\"}}.",
                     "SPEC_REFERENCE.md > v8 / JavaScript Objects",
                 ))
+            else:
+                a = ctx.attrs(obj)
+                tf = a.get("textfile")
+                carried = isinstance(tf, dict) and tf.get("embed") == 1
+                if not (_truthy(a.get("embed")) or carried) and not _package_holds_script(ctx.base_dir, fn.strip()):
+                    out.append(Violation(
+                        "script-not-embedded", WARNING, oid,
+                        f"'{oid}' ({mc} {fn.strip()}) loads its script from disk only. Add "
+                        f"attrs.embed 1 so the converter stores the source in the patch "
+                        f"and the box still draws when the .js does not travel with it.",
+                        "CLAUDE.md > Embed the Script in Every v8 Box",
+                    ))
         elif mc == "newobj" and toks and toks[0] in ("jsui", "v8ui"):
             out.append(Violation(
                 "script-filename-missing", WARNING, oid,
@@ -1264,6 +1283,8 @@ def rule_script_object_declarations(ctx: SpecContext) -> list:
             tf = ctx.attrs(obj).get("textfile")
             carried = isinstance(tf, dict) and tf.get("embed") == 1
             if script and not asks and not carried:
+                if _package_holds_script(ctx.base_dir, script if script.endswith(".js") else script + ".js"):
+                    continue
                 out.append(Violation(
                     "script-not-embedded", WARNING, oid,
                     f"'{oid}' ({ctx.text(obj)}) loads {script} from disk only. Add "
@@ -1284,6 +1305,19 @@ def rule_script_object_declarations(ctx: SpecContext) -> list:
                     "CLAUDE.md > Embed the Script in Every v8 Box",
                 ))
     return out
+
+
+def _package_holds_script(base_dir, script: str) -> bool:
+    """True when base_dir is inside a Max package (a folder holding
+    package-info.json) whose javascript/ or code/ folder holds the script.
+    Such a patch is installed with the script, so it need not embed it."""
+    if not base_dir or not script:
+        return False
+    d = Path(base_dir).resolve()
+    for folder in (d, *d.parents):
+        if (folder / "package-info.json").is_file():
+            return any((folder / sub / script).is_file() for sub in ("javascript", "code"))
+    return False
 
 
 def _has_embed_feeder(ctx: SpecContext, oid: str) -> bool:
