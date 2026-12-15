@@ -357,6 +357,19 @@ The recognition signal: if a sentence needs a second read to find its subject, o
 
 The principle underneath both signals is the same: the reader should not have to supply anything you didn't give them. Sprawl buries it; compression omits it.
 
+## Follow the Reader's Visual Layout — Never Make Them Flip Data — Binding Rule {!core}
+
+**Follow the reader's visual layout — never make them flip or remap data** (John, 2026-12-15). When you present data that the reader will match against something they see — a device screen, a panel, a patch, a front panel, a spreadsheet — order and arrange it the way that thing shows it. Humans find it very hard to mentally flip or reorder data, and every remapping is a chance to set the wrong value.
+
+- If the device lists operators top to bottom as 1 2 3 4, a table of settings for them runs 1 2 3 4 top to bottom — not 4 3 2 1 because 4 is "the top of the chain".
+- Columns follow the order of the parameters on the screen (RATIO, LEVEL, FB, DETUNE if that is how the device shows them).
+- Left-to-right things (inlets, knobs, channels) stay left to right; a grid of controls is shown as the same grid.
+- Use the same names and units the device displays, not your own.
+
+The operator table is only an example. The rule is general: whenever the reader has to rearrange, rename or convert what you gave them before they can use it, rearrange it for them first.
+
+In Max this means: list a box's inlets and outlets left to right, attributes in the order the inspector shows them, and describe a presentation view in the positions it actually occupies.
+
 ## Describe Flow in the Target Environment's Own Directional Vocabulary — Binding Rule {!core}
 
 When describing how parts of a system connect, use the spatial and directional words that system itself uses. Vocabulary borrowed from an adjacent domain reads as non-native — and is actively wrong when the borrowed word already means something *else* in the target, because the reader applies the local meaning and understands the opposite of what was meant.
@@ -550,6 +563,14 @@ When a general-purpose object is set up to do nothing but the one job a dedicate
 For instance: a `trigger` whose every argument is `b` is `bangbang`. So `t b b` is `b 2`, `t b b b` is `b 3`, and so on for any count. (John, 2026-09-15.) Verified: `obj-qlookup.json` registers `b` as the alias of `bangbang`, and the refpage says it sends a bang out of every outlet, right to left, when any message arrives, with an argument of 1 to 40 outlets. So the firing order is the same as the `trigger` it replaces. Keep `t` whenever the outlets send different things (`t b i`, `t l b`), because that is the job `trigger` exists for.
 
 Do not take Cycling '74's own patches as the guide here: the shipped help files use `t b b` about fifteen times as often as `b 2`. How common a form is says nothing about whether it is the clearer one. The recognition signal: every argument of the box repeats one letter. Check whether a dedicated object does exactly that, and confirm its name and alias in `obj-qlookup.json` before writing it (see *Never Write API Names From Memory*).
+
+## When `v8` Is the Simpler Build, Ask Before Building It From Objects — Binding Rule {!core}
+
+When a job would be simpler as a short `v8` script than as a chain of Max objects, and nothing makes it clear that it has to be objects, ask the user before building: "Should I make this in `v8`?" Do not quietly build the chain, and do not argue that a script is unnecessary. A loop, a name built from a number, a branch on several conditions or a reshaped list takes many boxes and cords in Max and a few plain lines in a script. Which one the reader would rather open and read is their call.
+
+It clearly has to be objects when, for instance: the work is audio or per-sample (MSP, `gen~`); its timing must be exact, since a script runs at low priority and its output can come late (the reason `butter.arp` plays the steps that `butter_arpui` edits); it is per-pixel video, which belongs in a shader; the patch exists to teach those objects; or the user asked for objects. Then build it from objects without asking. When the answer is `v8`, the script follows *Embed the Script in Every v8 Box* and labels its inlets and outlets like any other. The *Preferred Objects for Common Tasks* rows for branching logic and list manipulation are two instances of this rule.
+
+For instance (John, 2026-12-15): a student's `pattrstorage` needed the same `interp` and `active` messages for one client in each of twelve `poly~` voices, `poly~.1::VIDEO` to `poly~.12::VIDEO`. I proposed `uzi 12` into `sprintf` and said a script was not needed; John asked why it wasn't `v8`. The recognition signal: wiring `uzi`, `counter`, `sprintf`, `route`, `select`, `zl` or `expr` to loop, build names, count or branch, or writing "no need for JavaScript".
 
 ## Several Views in One Window: Patcher Tabs, Not bpatchers — Binding Rule {!core}
 
