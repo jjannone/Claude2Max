@@ -61,6 +61,27 @@ step" is one rendered frame, not one sample.
   `cell / dim` gives the same value as `norm`; the difference is whether
   you need integer pixel access alongside.
 
+## A `char` Matrix Runs the Math in Fixed Point (jit.gen, jit.pix)
+
+`jit.gen` and `jit.pix` choose how precisely to do their math from the
+type of the matrix coming in. Their `precision` attribute defaults to
+`auto`, and the refpage gives the mapping: `char` → `fixed`, `long` →
+`float64`, `float32` → `float32`, `float64` → `float64`. So a `char`
+matrix runs every coordinate and every calculation in fixed point. Fine
+detail is lost, and nothing reports it.
+
+When the math needs fine detail, set `@precision float32` on the box or
+send it a `float32` matrix. Fine detail means anything that changes
+within a pixel or two: soft edges, smooth gradients, distance fields,
+small steps between neighbours. `jit.gl.pix` has no `precision`
+attribute; it runs on the GPU.
+
+For instance: a triangle drawn from a distance field with a
+`smoothstep` one pixel wide came out with hard, ragged steps from a
+`char` matrix. It came out smooth once the matrix was `float32`.
+(John, 2026-12-16. `@precision float32` with a `char` input was not
+tried.)
+
 ## Sampling primitives (jit.gen, jit.pix, jit.gl.pix)
 
 Max's gen docs list these four for all three objects, so they work on
