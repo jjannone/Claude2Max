@@ -19,7 +19,8 @@ and signal-rate-only operators.
 The "never write API names from memory" rule from `CLAUDE.md` applies in
 gen~ with the same force as in Max — possibly more, because gen~'s object
 vocabulary is smaller and less well-known than MSP's. Verify every gen~
-operator name in Max's gen~ refpages (`/Applications/Max.app/Contents/Resources/C74/docs/refpages/gen-ref/`)
+operator name in the Gen package's refpages (where they are and how to
+search them: *Refpage source of truth* at the end of this file)
 or by creating the object fresh inside a `gen~` and inspecting its
 behavior. Do not assume an MSP object exists in gen~ — many do not
 (`buffer~`, `groove~`, `cycle~`-with-buffer-input, etc., are MSP-only).
@@ -408,7 +409,34 @@ a bug (misaligned gate).
   is over matrix cells or pixel coordinates rather than samples.
   `samplerate`, `cycle`, MSP-rate `phasor`, and the audio-time idioms in
   this doc do not apply there.
-- **Refpage source of truth** —
-  `/Applications/Max.app/Contents/Resources/C74/docs/refpages/gen-ref/<obj>.maxref.xml`.
-  These follow the same `<c74object>` schema as MSP refpages and are
-  parsed by `RefpageCache._parse` in `spec2maxpat.py`.
+- **Refpage source of truth** — the gen operators' refpages ship inside
+  Max's own Gen package, not with the other refpages:
+  `/Applications/Max.app/Contents/Resources/C74/packages/Gen/docs/refpages/`.
+  There is no `docs/refpages/gen-ref/` folder (checked in Max 9.2.1,
+  2026-12-16). The package has three folders:
+  `common/` for operators that work in gen~ and jit.gen alike
+  (`gen_common_<op>.maxref.xml`), `dsp/` for gen~ only (`gen_dsp_<op>`),
+  and `jit/` for `jit.gen`, `jit.pix` and `jit.gl.pix` only
+  (`gen_jit_<op>`). They use the same `<c74object>` schema as MSP
+  refpages.
+  - **Find an operator by its name**, which is the `name` attribute of
+    the XML root:
+    `grep -l "name='snorm'" /Applications/Max.app/Contents/Resources/C74/packages/Gen/docs/refpages/*/*.maxref.xml`.
+    An operator written as a symbol is filed under a word: `+` is `add`,
+    `<` is `lt`. The refpage does not mention the symbol; the pairing is
+    in the operator lists below.
+  - **One-line lists of every operator** are in
+    `/Applications/Max.app/Contents/Resources/C74/docs/userguide/content/gen/`:
+    `gen_common_operators.json`, `gen~_operators.json` and
+    `gen_jitter_operators.json`. GenExpr syntax is in `gen_genexpr.json`
+    in the same folder.
+  - **The lists are more complete than the refpages.** Four operators in
+    the lists have no refpage file: `e` in common, and `dim`, `sample`
+    and `nearest` in jit (Max 9.2.1, measured 2026-12-16 by comparing
+    each list with its folder). So a `grep` that finds no refpage does
+    not mean the operator is missing. Check the lists before saying so.
+  - **The converter cannot check gen operators.** `RefpageCache` in
+    `spec2maxpat.py` finds these files only by file name
+    (`gen_jit_snorm`). A lookup by operator name (`snorm`) returns
+    nothing, and `abs` returns Max's own `abs` refpage, not gen's. Use
+    the `grep` above instead.

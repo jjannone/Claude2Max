@@ -61,18 +61,34 @@ step" is one rendered frame, not one sample.
   `cell / dim` gives the same value as `norm`; the difference is whether
   you need integer pixel access alongside.
 
-## Texture sampling primitives (jit.gl.pix only)
+## Sampling primitives (jit.gen, jit.pix, jit.gl.pix)
 
-- **`sample <input> <texcoord>`** — bilinear texture lookup. `<input>` is
-  one of `in 1`, `in 2`, ... declared at the top of the gen graph;
-  `<texcoord>` is a 2-vector (`norm`, or any computed UV).
-- **`sample <input> <texcoord> @rectangle 1`** — rectangle sampling
-  (texel-exact addressing rather than normalized). Use when input is a
-  matrix-as-texture and you want integer addressing.
+Max's gen docs list these four for all three objects, so they work on
+matrices as well as textures.
+
+- **`sample`** — reads an input at a coordinate from 0 to 1, blending
+  the nearest pixels (linear interpolation). Its left inlet takes the
+  input (`in 1`, `in 2` …) and its right inlet the coordinate, a
+  2-vector such as `norm`. In GenExpr: `sample(in1, norm)`.
+- **`samplepix`** — the same, but the coordinate is in pixels. A
+  pixel's center is at its number plus 0.5, so the center of the
+  top-left pixel is (0.5, 0.5). Use it when the math works in whole
+  pixels.
+- **`nearest`** / **`nearestpix`** — the same two without blending:
+  each returns the single nearest pixel.
+- **`boundmode`** — all four take this attribute, which decides what a
+  coordinate outside the input reads: `wrap`, `clamp` or `mirror`.
+  `samplepix`'s refpage gives `wrap` as the default. C74's own patches
+  write it on the box: `sample @boundmode mirror`.
 - **Multi-input shaders** — declare `in 1`, `in 2`, ... in the gen graph;
   the parent `jit.gl.pix` exposes corresponding inlets that accept
   textures. Inlets bind by declaration order, mirroring the JXS
   `<param>`-order rule from `SPEC_REFERENCE.md` § Jitter Display.
+
+There is no `@rectangle` attribute on these operators; Max's gen docs
+never mention one. Reading by pixel is `samplepix`. (Checked against
+Max 9.2.1's gen operator list and the `samplepix` refpage, 2026-12-16.
+`sample` and `nearest` have no refpage file of their own.)
 
 ## Canonical idioms
 
@@ -143,7 +159,13 @@ keep the structure.
 - **Custom JXS shader binding** — see `SPEC_REFERENCE.md` § Jitter Display
   for the texture-binding-by-`<param>`-order rule that applies when a
   `jit.gl.shader` consumes a hand-written JXS instead of a `jit.gl.pix`.
-- **Refpage source of truth** — gen operators live in
-  `/Applications/Max.app/Contents/Resources/C74/docs/refpages/gen-ref/<obj>.maxref.xml`,
-  parsed by `RefpageCache._parse` in `spec2maxpat.py`. Same schema as MSP
-  refpages.
+- **Refpage source of truth** — gen operators' refpages ship inside
+  Max's Gen package:
+  `/Applications/Max.app/Contents/Resources/C74/packages/Gen/docs/refpages/`.
+  The per-pixel operators (`norm`, `snorm`, `cell`, `swiz`, `vec`,
+  `samplepix` …) are in its `jit/` folder as `gen_jit_<op>.maxref.xml`.
+  The shared math operators are in `common/`. `dim`, `sample` and
+  `nearest` have no refpage file, though Max's operator list includes
+  them. The converter cannot look any of them up by operator name. How to search them, and where the one-line
+  operator lists are, is in `GEN_PATCHING.md` > *Refpage source of
+  truth*.
